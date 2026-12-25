@@ -1,0 +1,48 @@
+@font-face{font-family:Gabarito;src:url(polices/Gabarito_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/Figtree_400Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/Figtree_600SemiBold.ttf);font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--fond:light-dark(#f4f8ee,#0f1c13);--texte:light-dark(#17261b,#e9f3e4);--doux:light-dark(#48594c,#a9bfac);--vert:#1f4d2b;--calme:light-dark(#e2efd6,#1b3323);--lien:light-dark(#1f4d2b,#a6d68b);--jaune:#f4c430}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:24px}p{margin:0}a{color:var(--lien)}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}
+.large{max-width:1240px;margin:auto;padding-inline:20px}
+.bouton{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--jaune);color:#17261b;font-weight:600;text-decoration:none}
+.bouton:hover{background:#ffd95a}
+.haut{background:var(--vert);color:#f4f8ee}
+.haut nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
+.haut nav a{color:#f4f8ee;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px}
+.marque{font:700 26px Gabarito,sans-serif!important}.marque img{width:36px;height:36px;border-radius:10px}
+.titre{display:grid;gap:22px;padding-block:24px 34px}
+.titre h1{font-size:clamp(40px,6.4vw,76px)}
+.titre p{font-size:19px;color:#d9ead0;max-width:34em}
+@media(min-width:860px){.titre{grid-template-columns:1.25fr 1fr;align-items:end;gap:48px;padding-block:28px 40px}}
+.scene{position:relative;background:#8bbf58;aspect-ratio:4/3;max-height:640px;width:100%;overflow:hidden}
+@media(min-width:860px){.scene{aspect-ratio:auto;height:min(62vh,640px)}}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .5s}
+.scene img.vu{opacity:1}
+.temps{background:var(--fond)}
+.temps .large{padding-block:18px 8px}
+.mois{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin-inline:-4px}
+.mois button{flex:1 0 auto;min-height:48px;padding:0 18px;border:0;border-radius:16px;background:var(--calme);color:var(--texte);font:600 16px Figtree,sans-serif;cursor:pointer}
+.mois button[aria-pressed=true]{background:var(--jaune);color:#17261b}
+.mois .lire{flex:0 0 auto;background:var(--vert);color:#f4f8ee}
+#dit{font-size:19px;min-height:3.1em;padding-top:6px;max-width:44em}
+section{padding-block:clamp(56px,8vw,104px)}
+.ecrans{display:grid;gap:44px;margin-top:40px}
+@media(min-width:760px){.ecrans{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+.ecrans img{display:block;width:100%;max-width:330px;height:auto;border-radius:30px;border:8px solid #17261b;margin:0 auto 22px}
+.ecrans p,.liste p{color:var(--doux);margin-top:8px}
+.bande{background:var(--calme)}
+.liste{display:grid;gap:34px 56px;margin-top:40px}
+@media(min-width:760px){.liste{grid-template-columns:1fr 1fr}}
+.essai{background:var(--vert);color:#f4f8ee}
+.essai .large{display:grid;gap:22px;justify-items:start}
+.essai p{max-width:40em;font-size:19px;color:#d9ead0}.essai a:not(.bouton){color:#f4f8ee}
+footer{padding-block:34px 44px;font-size:15px;color:var(--doux)}
+footer .large{display:grid;gap:12px}footer nav{display:flex;flex-wrap:wrap;gap:6px 24px}footer nav a{min-height:44px;display:flex;align-items:center}
+.texte{max-width:720px;margin:auto;padding:36px 20px 80px}.texte h1{font-size:clamp(32px,5vw,46px);margin:20px 0}.texte h2{font-size:25px;margin:1.7em 0 .5em}.texte p,.texte ul{margin:0 0 1em}.doux{color:var(--doux)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene img{transition:none}}
