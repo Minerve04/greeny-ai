@@ -45,6 +45,10 @@ section{padding-block:clamp(56px,8vw,104px)}
 .essai{background:var(--vert);color:#f4f8ee}
 .essai .large{display:grid;gap:22px;justify-items:start}
 .essai p{max-width:40em;font-size:19px;color:#d9ead0}.essai a:not(.bouton){color:#f4f8ee}
+.etapes{list-style:none;counter-reset:e;margin:14px 0 10px;padding:0;display:grid;gap:28px 40px;width:100%}
+@media(min-width:760px){.etapes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.etapes li{counter-increment:e}.etapes li::before{content:counter(e);font:700 34px/1 Gabarito,sans-serif;color:var(--jaune)}
+.etapes h3{margin-top:8px}.etapes p{font-size:17px;margin-top:8px}
 footer{padding-block:34px 44px;font-size:15px;color:var(--doux)}
 footer .large{display:grid;gap:12px}footer nav{display:flex;flex-wrap:wrap;gap:6px 24px}footer nav a{min-height:44px;display:flex;align-items:center}
 .texte{max-width:720px;margin:auto;padding:36px 20px 80px}.texte h1{font-size:clamp(32px,5vw,46px);margin:20px 0}.texte h2{font-size:25px;margin:1.7em 0 .5em}.texte p,.texte ul{margin:0 0 1em}.doux{color:var(--doux)}
