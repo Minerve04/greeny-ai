@@ -1,6 +1,6 @@
-@font-face{font-family:Gabarito;src:url(polices/Gabarito_700Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Figtree;src:url(polices/Figtree_400Regular.ttf);font-weight:400;font-display:swap}
-@font-face{font-family:Figtree;src:url(polices/Figtree_600SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Gabarito;src:url(polices/Gabarito_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/Figtree_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(polices/Figtree_600SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:light dark;--fond:light-dark(#f4f8ee,#0f1c13);--texte:light-dark(#17261b,#e9f3e4);--doux:light-dark(#48594c,#a9bfac);--vert:#1f4d2b;--calme:light-dark(#e2efd6,#1b3323);--lien:light-dark(#1f4d2b,#a6d68b);--jaune:#f4c430}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,6 +39,9 @@ section{padding-block:clamp(56px,8vw,104px)}
 .bande{background:var(--calme)}
 .liste{display:grid;gap:34px 56px;margin-top:40px}
 @media(min-width:760px){.liste{grid-template-columns:1fr 1fr}}
+.questions{display:grid;gap:28px 56px;margin-top:40px}
+@media(min-width:760px){.questions{grid-template-columns:1fr 1fr}}
+.questions p{color:var(--doux);margin-top:8px}
 .essai{background:var(--vert);color:#f4f8ee}
 .essai .large{display:grid;gap:22px;justify-items:start}
 .essai p{max-width:40em;font-size:19px;color:#d9ead0}.essai a:not(.bouton){color:#f4f8ee}

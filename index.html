@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greeny : votre potager en 3D</title>
+<title>Greeny : application pour planifier son potager en 3D</title>
 <meta name="claude:search" content="Page d'accueil de Greeny, application de jardinage pour Android. On choisit un mois pour voir un potager 3D changer au fil de l'année, puis on demande une invitation à l'essai. Fond vert et images du jardin.">
-<meta name="description" content="Composez votre potager en 3D, avancez de mois en mois, et sachez quoi faire chaque semaine.">
+<meta name="description" content="Faites le plan de votre potager en 3D : dates de semis et de plantation, tâches de la semaine, arrosage et récoltes. Essai gratuit sur Android, sur invitation.">
 <link rel="icon" href="images/icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="images/icone-180.png">
 <link rel="canonical" href="https://greeny.ai/">
-<meta property="og:title" content="Greeny : votre potager en 3D"><meta property="og:description" content="Composez votre potager en 3D, avancez de mois en mois, et sachez quoi faire chaque semaine."><meta property="og:image" content="https://greeny.ai/images/partage.jpg"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css"></head><body>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Greeny"><meta property="og:url" content="https://greeny.ai/"><meta property="og:title" content="Greeny : application pour planifier son potager en 3D"><meta property="og:description" content="Faites le plan de votre potager en 3D : dates de semis et de plantation, tâches de la semaine, arrosage et récoltes. Essai gratuit sur Android, sur invitation."><meta property="og:image" content="https://greeny.ai/images/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Potager en 3D dans Greeny, en juillet"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="polices/Gabarito_700Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="polices/Figtree_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://greeny.ai/#site", "name": "Greeny", "url": "https://greeny.ai/", "inLanguage": "fr", "publisher": {"@id": "https://greeny.ai/#editeur"}}, {"@type": "Organization", "@id": "https://greeny.ai/#editeur", "name": "MINERVE", "brand": {"@type": "Brand", "name": "Greeny"}, "url": "https://greeny.ai/", "logo": "https://greeny.ai/images/icone-180.png", "email": "contact@greeny.ai"}, {"@type": "MobileApplication", "name": "Greeny", "url": "https://greeny.ai/", "description": "Faites le plan de votre potager en 3D : dates de semis et de plantation, tâches de la semaine, arrosage et récoltes. Essai gratuit sur Android, sur invitation.", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "inLanguage": "fr", "image": "https://greeny.ai/images/partage.jpg", "publisher": {"@id": "https://greeny.ai/#editeur"}}]}</script></head><body>
 <header class="haut"><div class="large">
-<nav aria-label="Principal"><a class="marque" href="index.html"><img src="images/icone.svg" alt="">Greeny</a><a href="#essayer">Essayer</a></nav>
-<div class="titre"><h1>Voyez votre potager avant de le planter</h1><div><p>Composez vos planches en 3D, avancez de mois en mois, et sachez quoi faire chaque semaine.</p><p style="margin-top:22px"><a class="bouton" href="#essayer">Demander une invitation</a></p></div></div></div></header>
+<nav aria-label="Principal"><a class="marque" href="/"><img src="images/icone.svg" alt="">Greeny</a><a href="#essayer">Essayer</a></nav>
+<div class="titre"><h1>Voyez votre potager en 3D avant de le planter</h1><div><p>Greeny est une application pour faire le plan de son potager, suivre les semis et les récoltes, et savoir quoi faire chaque semaine.</p><p style="margin-top:22px"><a class="bouton" href="#essayer">Demander une invitation</a></p></div></div></div></header>
 <main>
 <div class="scene" id="scene">
-<img src="images/jardin-janvier.webp" alt="Le jardin d'exemple de Greeny en janvier" data-m="janvier" loading=lazy width="1650" height="1059">
-<img src="images/jardin-mars.webp" alt="Le jardin d'exemple de Greeny en mars" data-m="mars" loading=lazy width="1650" height="1059">
-<img src="images/jardin-mai.webp" alt="Le jardin d'exemple de Greeny en mai" data-m="mai" loading=lazy width="1650" height="1059">
-<img src="images/jardin-juin.webp" alt="Le jardin d'exemple de Greeny en juin" data-m="juin" loading=lazy width="1650" height="1059">
-<img src="images/jardin-juillet.webp" alt="Le jardin d'exemple de Greeny en juillet" data-m="juillet" class=vu fetchpriority=high width="1650" height="1059">
-<img src="images/jardin-septembre.webp" alt="Le jardin d'exemple de Greeny en septembre" data-m="septembre" loading=lazy width="1650" height="1059">
-<img src="images/jardin-novembre.webp" alt="Le jardin d'exemple de Greeny en novembre" data-m="novembre" loading=lazy width="1650" height="1059">
+<img data-src="images/jardin-janvier.webp" data-srcset="images/jardin-janvier-825.webp 825w, images/jardin-janvier.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en janvier, vu dans l'application Greeny" data-m="janvier" width="1650" height="1059">
+<img data-src="images/jardin-mars.webp" data-srcset="images/jardin-mars-825.webp 825w, images/jardin-mars.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en mars, vu dans l'application Greeny" data-m="mars" width="1650" height="1059">
+<img data-src="images/jardin-mai.webp" data-srcset="images/jardin-mai-825.webp 825w, images/jardin-mai.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en mai, vu dans l'application Greeny" data-m="mai" width="1650" height="1059">
+<img data-src="images/jardin-juin.webp" data-srcset="images/jardin-juin-825.webp 825w, images/jardin-juin.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en juin, vu dans l'application Greeny" data-m="juin" width="1650" height="1059">
+<img src="images/jardin-juillet.webp" srcset="images/jardin-juillet-825.webp 825w, images/jardin-juillet.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en juillet, vu dans l'application Greeny" data-m="juillet" width="1650" height="1059" class="vu" fetchpriority="high">
+<img data-src="images/jardin-septembre.webp" data-srcset="images/jardin-septembre-825.webp 825w, images/jardin-septembre.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en septembre, vu dans l'application Greeny" data-m="septembre" width="1650" height="1059">
+<img data-src="images/jardin-novembre.webp" data-srcset="images/jardin-novembre-825.webp 825w, images/jardin-novembre.webp 1650w" sizes="(min-aspect-ratio:8/5) 100vw, 120vw" alt="Potager en 3D en novembre, vu dans l'application Greeny" data-m="novembre" width="1650" height="1059">
 </div>
 <div class="temps"><div class="large"><div class="mois" role="group" aria-label="Choisir un mois"><button type="button" class="lire" id="lire">Dérouler l’année</button>
 <button type="button" id="m-janvier" data-m="janvier" data-dit="En janvier, vous dessinez vos planches et vos fruitiers. Des étiquettes rappellent le mois où planter ou semer chaque légume." aria-pressed="false">Janvier</button>
@@ -39,16 +41,26 @@
 <div><h3>Une feuille abîmée ?</h3><p>Envoyez une photo : une intelligence artificielle propose des causes possibles. Elle peut se tromper, comparez toujours avec les signes décrits.</p></div>
 <div><h3>Vos données restent les vôtres</h3><p>Greeny s’utilise sans compte. Pas de publicité, pas de mesure de votre usage, pas de vente de vos données.</p></div>
 </div></div></section>
+<section><div class="large"><h2>Vos questions sur le potager et Greeny</h2><div class="questions">
+<div><h3>Comment faire le plan de son potager ?</h3><p>Donnez les dimensions de vos planches, bacs ou pots, puis posez vos légumes. Greeny vérifie l’espace entre les plants et montre le potager en 3D, mois après mois.</p></div>
+<div><h3>Quand semer et quand planter ?</h3><p>Chaque fiche donne les périodes de semis, de plantation et de récolte. La liste de la semaine tient compte de votre commune, de la pluie et du froid annoncés.</p></div>
+<div><h3>Comment gérer la rotation des cultures ?</h3><p>Greeny garde l’historique de chaque planche. Il vous avertit si vous replantez trop tôt la même famille de légumes au même endroit.</p></div>
+<div><h3>Quels légumes et quels fruits ?</h3><p>Vingt légumes, aromates et petits fruits : tomate, courgette, laitue, carotte, haricot, basilic, poireau, fraisier, pomme de terre, oignon, ail, petit pois, betterave, radis, chou pommé, épinard, potiron, concombre, poivron et aubergine. Et huit fruitiers : pommier, poirier, cerisier, prunier, framboisier, groseillier, cassissier et vigne.</p></div>
+<div><h3>Greeny est-il gratuit ?</h3><p>L’essai est gratuit et sans publicité, sur invitation. Il ne demande pas de compte pour commencer.</p></div>
+<div><h3>Sur quels téléphones ?</h3><p>L’essai commence sur Android. L’iPhone viendra ensuite.</p></div>
+</div></div></section>
 <section class="essai" id="essayer"><div class="large"><h2>Essayez Greeny avec nous</h2><p>L’essai commence sur Android, gratuitement et sur invitation. Écrivez-nous depuis l’adresse Gmail de votre téléphone : elle sert à vous ouvrir l’accès sur Google Play.</p><a class="bouton" href="mailto:contact@greeny.ai?subject=Essayer%20Greeny&body=Bonjour%2C%0A%0AJ%E2%80%99aimerais%20essayer%20Greeny%20sur%20Android.%0AAdresse%20Gmail%20de%20mon%20t%C3%A9l%C3%A9phone%20%3A%20">Demander une invitation</a><p>Ou écrivez à <a href="mailto:contact@greeny.ai">contact@greeny.ai</a>.</p><p style="font-size:16px">Version d’essai : les dates et les conseils n’ont pas encore été relus par un agronome. L’iPhone viendra ensuite.</p></div></section>
 </main>
-<footer><div class="large"><nav aria-label="Informations"><a href="confidentialite.html">Confidentialité</a><a href="confidentialite.html#supprimer">Supprimer mon compte</a><a href="mentions-legales.html">Mentions légales</a><a href="mailto:contact@greeny.ai">contact@greeny.ai</a></nav><p>Greeny est édité par MINERVE, SAS, Paris.</p></div></footer>
+<footer><div class="large"><nav aria-label="Informations"><a href="/confidentialite">Confidentialité</a><a href="/confidentialite#supprimer">Supprimer mon compte</a><a href="/mentions-legales">Mentions légales</a><a href="mailto:contact@greeny.ai">contact@greeny.ai</a></nav><p>Greeny est édité par MINERVE, SAS, Paris.</p></div></footer>
 <script>
 {
 const b=[...document.querySelectorAll('[data-dit]')],im=[...document.querySelectorAll('#scene img')],dit=document.getElementById('dit'),lire=document.getElementById('lire');let t=0;
-const voir=m=>{for(const i of im)i.classList.toggle('vu',i.dataset.m===m);for(const x of b){const o=x.dataset.m===m;x.setAttribute('aria-pressed',o);if(o){dit.textContent=x.dataset.dit;const g=x.parentElement;g.scrollLeft=x.offsetLeft-g.offsetLeft-g.clientWidth/2+x.offsetWidth/2}}};
+const charger=i=>{if(i.dataset.src){i.srcset=i.dataset.srcset;i.src=i.dataset.src;i.removeAttribute('data-src')}};
+const voir=m=>{charger(im.find(i=>i.dataset.m===m));for(const i of im)i.classList.toggle('vu',i.dataset.m===m);for(const x of b){const o=x.dataset.m===m;x.setAttribute('aria-pressed',o);if(o){dit.textContent=x.dataset.dit;const g=x.parentElement;g.scrollLeft=x.offsetLeft-g.offsetLeft-g.clientWidth/2+x.offsetWidth/2}}};
+addEventListener('load',()=>setTimeout(()=>{if(!navigator.connection?.saveData)im.forEach(charger)},1500));
 const stop=()=>{clearInterval(t);t=0;lire.textContent='Dérouler l’année'};
 for(const x of b)x.addEventListener('click',()=>{stop();voir(x.dataset.m)});
 voir('juillet');
-lire.addEventListener('click',()=>{if(t)return stop();let i=0;for(const g of im)g.loading='eager';voir(b[0].dataset.m);lire.textContent='Pause';t=setInterval(()=>{if(++i>=b.length)return stop();voir(b[i].dataset.m)},1800)});
+lire.addEventListener('click',()=>{if(t)return stop();let i=0;im.forEach(charger);voir(b[0].dataset.m);lire.textContent='Pause';t=setInterval(()=>{if(++i>=b.length)return stop();voir(b[i].dataset.m)},1800)});
 }
 </script></body></html>
