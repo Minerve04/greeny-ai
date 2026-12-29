@@ -36,10 +36,26 @@
     document.head.append(el('script', { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', onload: poser, onerror: () => non(new Error('robot')) }));
   });
 
+  // La vérification part dès l'ouverture, pendant que l'administrateur tape. Une preuve sert une fois et vaut cinq minutes.
+  let avance = null;
+  const preparer = () => {
+    if (avance) return;
+    const a = avance = { fin: Infinity };
+    a.preuve = preuve();
+    a.preuve.then(() => { a.fin = Date.now() + 24e4; }, () => { if (avance === a) avance = null; });
+  };
+  const prendre = () => {
+    if (avance && Date.now() > avance.fin) avance = null;
+    preparer();
+    const { preuve: p } = avance;
+    avance = null;
+    return p;
+  };
+
   const montrer = (connecte) => { $('entree').hidden = connecte; $('sortir').hidden = $('relire').hidden = !connecte; if (!connecte) { $('tableau').hidden = true; $('tableau').replaceChildren(); } };
   const sortir = (mot = '') => {
     if (jeton) appeler('/auth/v1/logout?scope=local', {}, jeton).catch(() => {});
-    garder(null); montrer(false); dire(mot);
+    garder(null); montrer(false); preparer(); dire(mot);
   };
   const lire = async () => {
     montrer(true); dire('Lecture…'); $('relire').disabled = true;
@@ -54,17 +70,18 @@
   };
   $('entree').addEventListener('submit', async (ev) => {
     ev.preventDefault();
-    const corps = { email: $('email').value.trim(), password: $('passe').value }, entrer = (c) => appeler('/auth/v1/token?grant_type=password', c);
-    $('entrer').disabled = true; dire('Connexion…');
+    const corps = { email: $('email').value.trim(), password: $('passe').value }, entrer = async () => {
+      dire('Vérification contre les robots…');
+      const captcha_token = await prendre().catch(prendre);        // une panne passagère : un deuxième essai
+      dire('Connexion…');
+      return appeler('/auth/v1/token?grant_type=password', { ...corps, gotrue_meta_security: { captcha_token } });
+    };
+    $('entrer').disabled = true;
     try {
-      let r;
-      try { r = await entrer(corps); } catch (e) {
-        if (e.message !== 'captcha_failed') throw e;
-        dire('Vérification contre les robots…');
-        r = await entrer({ ...corps, gotrue_meta_security: { captcha_token: await preuve() } });
-      }
+      const r = await entrer().catch((e) => { if (e.message !== 'captcha_failed') throw e; return entrer(); });
       $('passe').value = ''; garder(r.access_token); await lire();
     } catch (e) {
+      preparer();
       dire(e.message === 'invalid_credentials' ? 'E-mail ou mot de passe incorrect.' : e.message === 'robot' ? 'La vérification contre les robots n’a pas marché. Recharge la page.' : e.statut === 429 ? 'Trop d’essais. Attends quelques minutes.' : 'Connexion impossible. Réessaie dans un moment.');
     } finally { $('entrer').disabled = false; }
   });
@@ -150,5 +167,5 @@
     $('tableau').hidden = false;
   };
 
-  if (jeton) lire(); else montrer(false);
+  if (jeton) lire(); else { montrer(false); preparer(); }
 })();
