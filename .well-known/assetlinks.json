@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.greeny.jardin",
+      "sha256_cert_fingerprints": [
+        "C1:D2:4A:A6:61:EE:AD:2A:5B:FA:ED:E4:CE:74:13:2C:A1:D2:3E:8E:A9:B3:A2:F4:15:24:AB:6C:8A:9D:3B:ED",
+        "AA:84:4F:7C:46:F9:3F:A1:47:CE:26:6C:7B:F8:EA:4E:90:82:D2:32:B7:F7:B8:E2:FF:20:C1:03:69:B9:92:23",
+        "F7:24:E3:D6:5A:44:97:D3:0E:B2:9F:29:BE:D1:DC:3D:D0:E4:49:3F:3B:0B:90:BF:E2:1A:8E:79:5F:B7:7B:17"
+      ]
+    }
+  }
+]
